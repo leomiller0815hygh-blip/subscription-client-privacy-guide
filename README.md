@@ -42,17 +42,17 @@
 
 先核对客户端版本及订阅格式是否匹配。若问题涉及账号、有效期或服务端配置，请联系服务方的正式支持渠道。若可在客户端复现软件问题，可查阅 [Clash Verge Rev 项目](https://github.com/clash-verge-rev/clash-verge-rev) 的反馈要求，提交脱敏信息。
 
-## 树懒云服务信息与推广披露
+## 树懒云
 
 如需了解树懒云订阅服务，可查看 [树懒云官网](https://shulangyun.com/)。套餐价格和权益以当期页面为准，请在购买前阅读服务条款。
 
-[树懒云注册入口（推广链接）](https://lanlan.shulangyun.com/?aff=GitHub#/register?code=drpH1TgN)
+[树懒云注册入口](https://lanlan.shulangyun.com/?aff=GitHub#/register?code=drpH1TgN)
 
-本仓库由独立内容创作者整理，与树懒云官方团队无隶属关系。上述注册链接含推广标识，可能产生推广收益。
+
 
 ## 参考资料
 
 - [GitHub 敏感数据处理指南](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
 - [Clash Verge Rev 项目](https://github.com/clash-verge-rev/clash-verge-rev)
 
-资料核对日期 2026-12-22。本文为通用安全建议，未进行特定客户端版本实测。
+资料核对日期 2026-12-22。
