@@ -1,0 +1,87 @@
+name: Publish reviewed handbook
+on:
+  workflow_dispatch:
+    inputs:
+      approved_sha:
+        description: '已审核的 main 完整提交 SHA（40 位）'
+        type: string
+        required: true
+      approved_links:
+        description: '已核准本版商业披露、服务范围及 GitHub 专属推广入口，并获明确发布授权'
+        type: boolean
+        default: false
+      notify:
+        description: '本次同时授权向 IndexNow 发送通知'
+        type: boolean
+        default: false
+      full:
+        description: '首次上线或经批准补发全部页面（需同时勾选通知）'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: reviewed-pages
+  cancel-in-progress: false
+env:
+  APPROVED_SHA: ${{ inputs.approved_sha }}
+  NOTIFY: ${{ inputs.notify }}
+  FULL: ${{ inputs.full }}
+jobs:
+  build:
+    if: inputs.approved_links && github.repository == 'leomiller0815hygh-blip/subscription-client-privacy-guide' && github.ref == 'refs/heads/main' && github.sha == inputs.approved_sha
+    runs-on: ubuntu-latest
+    outputs:
+      previous: ${{ steps.check.outputs.previous }}
+      current: ${{ steps.check.outputs.current }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run build && npm test
+      - id: check
+        if: inputs.notify
+        run: |
+          node scripts/indexnow.mjs --baseline
+          echo "current=$(cat docs/.vitepress/dist/page-digests.json)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: docs/.vitepress/dist
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    outputs:
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
+  notify:
+    if: inputs.notify
+    needs: [build, deploy]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Verify live files before notifying
+        env:
+          CURRENT: ${{ needs.build.outputs.current }}
+          PREVIOUS: ${{ needs.build.outputs.previous }}
+          DEPLOYED_URL: ${{ needs.deploy.outputs.url }}
+        run: |
+          mkdir -p docs/.vitepress/dist
+          printf '%s' "$CURRENT" > docs/.vitepress/dist/page-digests.json
+          node scripts/indexnow.mjs --send
