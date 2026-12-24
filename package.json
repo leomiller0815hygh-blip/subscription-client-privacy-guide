@@ -1,0 +1,5 @@
+{
+ "name":"subscription-client-privacy-guide","private":true,"type":"module",
+ "scripts":{"build":"vitepress build docs && node scripts/prepare.mjs","dev":"vitepress dev docs --host 127.0.0.1","preview":"vitepress preview docs --host 127.0.0.1","test":"node --test scripts/*.test.mjs","indexnow":"node scripts/indexnow.mjs"},
+ "devDependencies":{"vitepress":"1.6.4"}
+}
