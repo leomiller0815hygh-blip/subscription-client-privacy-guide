@@ -1,0 +1,42 @@
+:root{--vp-font-family-base:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;--vp-c-brand-1:#006758;--vp-c-brand-2:#007762;--vp-c-brand-3:#006758;--paper:#eff8f3;--ink:#112e2a;--muted:#526760;--line:#d8e4de;--vp-c-text-1:var(--ink)}
+.dark{--vp-c-brand-1:#82e8c1;--vp-c-brand-2:#62c6a7;--paper:#162f29;--ink:#e4f4ef;--muted:#b1c9c1;--line:#364943}
+.guide{max-width:1176px;margin:auto;padding:36px 36px 0;color:var(--ink)}
+.intro,.row,.section-title,.guide aside{display:flex;align-items:center;justify-content:space-between}
+.intro{border-radius:24px;background:var(--paper);padding:46px 5%}
+.words{flex:1}
+.eyebrow,.row span,.section-title span{font:600 12px/1.6 ui-monospace,monospace;letter-spacing:1.1px;color:var(--vp-c-brand-1)}
+.eyebrow i{display:inline-block;background:#17aa7b;width:8px;height:8px;border-radius:50%;margin-right:6px}
+.guide h1{font-size:clamp(34px,4vw,56px);font-weight:750;line-height:1.2;letter-spacing:-.035em;margin:20px 0}
+.guide em{font-style:normal;color:var(--vp-c-brand-1)}
+.guide p,.note,.crumb,.guide footer{color:var(--muted);line-height:1.8}
+.diagram{width:43%;color:var(--vp-c-brand-1)}
+.section-title{margin:36px 0 18px}
+.guide h2{font-size:23px;font-weight:700}
+.section-title span,.row span{color:var(--muted)}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.topics a{border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:12px;transition:border-color .16s}
+.topics a:hover,.topics a:focus-visible{border-color:var(--vp-c-brand-1);background:var(--paper)}
+.row svg{background:var(--paper);border-radius:12px;padding:9px;width:42px;height:42px;stroke:var(--vp-c-brand-1);stroke-width:1.8;stroke-linejoin:round;stroke-linecap:round;fill:none}
+.guide h3{font-size:20px;line-height:1.4;font-weight:650;margin-top:4px}
+.topics p{flex:1;font-size:15px}
+.guide strong,.guide aside a,.crumb a{color:var(--vp-c-brand-1);font-size:15px}
+.guide aside{margin:24px 0;background:var(--paper);border-radius:14px;padding:18px 24px;flex-wrap:wrap;gap:8px}
+.note,.guide footer,.crumb{font-size:13px;padding:16px 0}
+.guide footer{border-top:1px solid var(--line)}
+.crumb{padding-top:0;white-space:pre-wrap}
+.VPHome:has(.guide){margin-bottom:24px!important}
+.vp-doc h1{line-height:1.45}
+#leak{scroll-margin-top:100px}
+@media(max-width:800px){.topics{grid-template-columns:1fr}.guide{padding:20px 20px 0}.intro{padding:28px 22px}.diagram{width:39%}.guide p{font-size:15px}.topics a{padding:20px;gap:8px}}
+@media(max-width:620px){.diagram,.section-title span{display:none}.guide h1{font-size:clamp(26px,8vw,40px)}.guide h2{font-size:21px}.eyebrow{font-size:11px}.section-title{margin:26px 0 14px}.vp-doc table,.vp-doc tbody,.vp-doc tr,.vp-doc td{display:block}.vp-doc thead{display:none}.vp-doc td:first-child{font-weight:700;background:var(--paper)}.vp-doc td{border:0;padding:9px 14px}.vp-doc tr{margin:14px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden}}
+.guide .start{display:inline-block;margin-top:16px;font-size:15px;color:var(--vp-c-brand-1);font-weight:600}
+.guide .start:hover{text-decoration:underline}
+.guide .service{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:28px 32px;border:1px solid var(--line);border-radius:18px;margin-bottom:24px;background:linear-gradient(105deg,var(--vp-c-bg),var(--paper))}
+.service span{font-size:13px;color:var(--muted)}
+.service h2{margin:8px 0 12px;line-height:1.4}
+.service p{font-size:15px}
+.guide .service a,.vp-doc a.service-link{display:inline-block;background:#006858;border-radius:10px;color:white;padding:11px 18px;font-weight:600;font-size:15px;line-height:1.6;text-decoration:none;white-space:nowrap}
+.vp-doc a.service-link.secondary{background:var(--paper);box-shadow:inset 0 0 0 1px var(--line);color:var(--vp-c-brand-1)}
+.vp-doc a.service-link::after{display:none!important}
+.guide .service a:hover,.vp-doc a.service-link:hover{background:#014f42;color:white}
+@media(max-width:760px){.guide .service{align-items:flex-start;flex-direction:column;padding:20px;gap:14px}.service br{display:none}.vp-doc a.service-link{margin:5px 0;display:block;width:fit-content}.guide .start{font-size:14px}}
