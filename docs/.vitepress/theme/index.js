@@ -1,13 +1,16 @@
+import Usage from './Usage.vue'
 import DefaultTheme from 'vitepress/theme-without-fonts'
 import {h} from 'vue'
 import {useData,withBase} from 'vitepress'
+import {posts,author,date} from '../posts.mjs'
 import Home from './Home.vue'
 import './style.css'
-export default {...DefaultTheme,Layout(){
+export default {...DefaultTheme,enhanceApp({app}){app.component('UsageCalc',Usage)},Layout(){
  const {page}=useData()
+ const post=posts.find(p=>p.slug+'.md'===page.value.relativePath)
  return h(DefaultTheme.Layout,null,{
  'home-hero-before':()=>h(Home),
- 'doc-before':()=>h('nav',{class:'crumb','aria-label':'当前位置'},[h('a',{href:withBase('/')},'首页'),'   /   '+(({'privacy.md':'隐私保护','getting-started.md':'新手入门','shulangyun.md':'订阅服务'})[page.value.relativePath]||'客户端排障')]),
- 'doc-after':()=>page.value.relativePath==='shulangyun.md'?null:h('p',{class:'note'},'独立技术手册 · 维护者与树懒云有推广合作，可能获得推广收益。')
+ 'doc-before':()=>post?h('div',{class:'byline'},[h('a',{href:withBase('/')},'← 全部笔记'),h('span',post.topic),h('span',author+' 整理'),h('time',{datetime:date},'修订于 '+date)]):null,
+ 'doc-after':()=>post?h('div',{class:'endnote'},[h('a',{href:withBase('/')},'← 回到 Leo 的网络笔记'),h('p','个人技术分享 · 部分笔记由 AI 辅助整理。示例中的配置、用量和设备记录仅用于解释方法。')]):null
  })
 }}
