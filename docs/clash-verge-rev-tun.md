@@ -1,8 +1,8 @@
-# Clash Verge Rev 开了 TUN 就断网，关掉又正常，先查哪里？
+# Windows 11 上 Clash Verge Rev 一开 TUN 就断网，系统代理却能用？
 
 **Windows 11** · 参考反馈为 24H2 + Rev 2.4.6、25H2 + Rev 2.4.7。本文未在真机复现。其他版本可借用对照思路，macOS 和 Linux 请跳过 Windows 命令。
 
-先看故障范围。只有一个应用失败，先查它自己的代理设置。多个应用一起失败，再看 TUN 启动日志。用了一阵才断，先记下断网时间。
+我会先问一句，断网的是一个应用，还是所有应用？只有一个应用失败，先查它自己的代理设置。多个应用一起失败，再看 TUN 启动日志。用了一阵才断，先记下断网时间。
 
 系统代理给遵循该设置的应用提供代理地址。TUN 通过虚拟网卡接收路由指向它的流量。浏览器能走系统代理，只能说明这条访问路径可用。
 
@@ -33,7 +33,7 @@
 
 只摘录必要的几行。删去订阅地址、令牌、IP、真实域名、节点名、用户名和本机路径，不贴完整日志、配置或二维码。
 
-2026-12-24 更新 · 新增 TUN 开关对照、延迟断网排查和脱敏示例。
+如果日志里的第一条线索是 NXDOMAIN 或 SERVFAIL，先看[不同 DNS 错误的含义](./dns-lookup.md)。如果只是延迟测试变红，先[核对真实连接](./node-timeout.md)。
 
 ## 相关资料
 
@@ -41,3 +41,5 @@
 - [Microsoft Resolve-DnsName](https://learn.microsoft.com/en-us/powershell/module/dnsclient/resolve-dnsname) · 命令参数。查询可能向当前 DNS 解析器发送示例域名。
 - 用户反馈 [#6380](https://github.com/clash-verge-rev/clash-verge-rev/issues/6380) 和 [#6583](https://github.com/clash-verge-rev/clash-verge-rev/issues/6583) · 只作为系统与版本背景。
 - [公开日志前的检查清单](./privacy.md)
+
+[更多排障资料和脱敏示例 ↗](https://github.com/leomiller0815hygh-blip/awesome-clash-troubleshooting)
