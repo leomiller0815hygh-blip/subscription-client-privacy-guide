@@ -53,3 +53,14 @@ test('wrong attribution, duplicate URLs and missing disclosure blocked',()=>{
  for(const html of [service.replace(promotion,promotion.replace('GitHub','other')),service+official,service.replaceAll('广告','')])assert.throws(()=>checkLinks('shulangyun.html',html))
 })
 test('tutorial cannot embed registration URL',()=>assert.throws(()=>checkLinks('privacy.html',promotion)))
+
+test('keep the ad label attached to the exact sponsored registration link',()=>{
+ for(const html of [service.replaceAll('sponsored nofollow','nofollow'),service.replaceAll('推广链接','注册')+'广告 · 推广链接'])assert.throws(()=>checkLinks('shulangyun.html',html))
+})
+test('personal Pages copy does not include relationship statements',()=>{
+ for(const path of Object.keys(JSON.parse(read(dir+'page-digests.json','utf8')))){
+   const html=read(dir+(path||'index.html'),'utf8')
+   assert.doesNotMatch(html,/推广关系|推广合作|推广披露|获得收益|获得佣金/)
+   if(path!=='shulangyun.html')assert.doesNotMatch(html,/推广链接|aff=GitHub/)
+ }
+})
